@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - ./backend/voices:/app/voices
+      - ./backend/music:/app/music
+      - ./backend/output:/app/output
+      - hf_cache:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    # Uncomment for NVIDIA GPU acceleration (requires nvidia-container-toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  hf_cache:

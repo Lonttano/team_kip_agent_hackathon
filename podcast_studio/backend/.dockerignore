@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+.env
+voices/*
+music/*
+output/*
+!voices/.gitkeep
+!music/.gitkeep
+!output/.gitkeep
